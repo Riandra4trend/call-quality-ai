@@ -1,0 +1,111 @@
+.figure {
+	position: relative;
+	margin: 0;
+}
+
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.grid {
+	stroke: var(--color-border);
+	stroke-width: 1;
+	shape-rendering: crispEdges;
+}
+
+.axis {
+	fill: var(--color-ink-3);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+}
+
+.mark {
+	fill: var(--color-data);
+	transition: opacity 120ms ease;
+}
+
+.markMuted {
+	fill: var(--color-data-soft);
+}
+
+.hitButton,
+.hitDot {
+	position: absolute;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: default;
+	border-radius: var(--radius-sm);
+}
+
+.hitButton:hover,
+.hitButton:focus-visible {
+	background: rgb(15 23 42 / 0.05);
+}
+
+.hitDot {
+	transform: translate(-50%, -50%);
+	border-radius: var(--radius-pill);
+}
+
+.hitDot:hover,
+.hitDot:focus-visible {
+	background: rgb(190 24 93 / 0.12);
+}
+
+.reference {
+	stroke: var(--color-ink);
+	stroke-width: 1.5;
+}
+
+.referenceLabel {
+	fill: var(--color-ink);
+	font-size: 11px;
+	font-weight: var(--weight-semibold);
+}
+
+.tooltip {
+	position: absolute;
+	z-index: 5;
+	pointer-events: none;
+	transform: translate(-50%, calc(-100% - 10px));
+	padding: 6px 10px;
+	border-radius: var(--radius-md);
+	background: var(--color-ink);
+	color: #ffffff;
+	font-size: var(--text-xs);
+	white-space: nowrap;
+	box-shadow: var(--shadow-2);
+}
+
+.tooltipValue {
+	display: block;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-semibold);
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+	text-align: left;
+	padding: 6px var(--space-2);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.table td:last-child,
+.table th:last-child {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.toggle {
+	font-size: var(--text-xs);
+}

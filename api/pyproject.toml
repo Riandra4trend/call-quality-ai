@@ -1,0 +1,27 @@
+[project]
+name = "callqa-api"
+version = "0.1.0"
+description = "Review API of Call Quality AI: FastAPI over SQLite, the seed and calibration commands"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "callqa-shared",
+    "callqa-ingest",
+    "callqa-engine",
+    "callqa-synth",
+    "fastapi>=0.116",
+    "uvicorn>=0.35",
+    "pydantic>=2.11",
+]
+
+[tool.uv.sources]
+callqa-shared = { workspace = true }
+callqa-ingest = { workspace = true }
+callqa-engine = { workspace = true }
+callqa-synth = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["callqa_api"]

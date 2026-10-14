@@ -1,0 +1,20 @@
+[project]
+name = "callqa-ingest"
+version = "0.1.0"
+description = "Audio ingest of Call Quality AI: WAV and MP3 decoding, channel split, voice activity detection, tone masking"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "callqa-shared",
+    "numpy>=2.2",
+    "soundfile>=0.13",
+]
+
+[tool.uv.sources]
+callqa-shared = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["callqa_ingest"]

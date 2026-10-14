@@ -1,0 +1,16 @@
+export const COMMON_EN = {
+	LOADING: "Loading",
+	RETRY: "Try again",
+	CANCEL: "Cancel",
+	CLOSE: "Close",
+	NOT_SET: "-",
+	ALL: "All",
+	REFERENCE: "Reference {id}",
+	SHOW_TABLE: "Show as table",
+	SHOW_CHART: "Show as chart",
+	ERROR_TITLE: "This view could not load",
+	SECONDS: "{value} s",
+	PERCENT: "{value}%",
+	OF: "{value} of {total}",
+	PAIR: "{first} · {second}",
+} as const;

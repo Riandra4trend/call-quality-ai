@@ -1,0 +1,226 @@
+# QA rubric for Indonesian financial-services contact centres (banks, insurers, multifinance), demo version.
+# Every score stores this id and version. Phrases are matched on canonical Indonesian tokens (see
+# engine/callqa_engine/text/phrases.py for the pattern syntax). A compliance team must word and own the
+# compliance items before a real deployment; these are examples written for synthetic data.
+
+id: layanan-keuangan-id
+version: 3
+name: Financial services QA (Indonesia)
+language: id
+pass_score: 80
+
+synonyms:
+  terima_kasih:
+    - terima kasih
+    - terima kasih banyak
+
+items:
+  - id: greeting
+    title: Greeting within 15 seconds
+    description: The agent opens with a time-of-day greeting in the first 15 seconds of the call.
+    category: service
+    type: required_phrase
+    speaker: agent
+    phrases:
+      - selamat pagi|siang|sore|malam
+      - assalamualaikum
+    within_seconds: 15
+    weight: 8
+
+  - id: introduction
+    title: Agent introduces self and company
+    description: The agent gives their name and the company within 30 seconds.
+    category: service
+    type: required_phrase
+    speaker: agent
+    phrases:
+      - dengan saya
+      - nama saya
+      - saya _ dari
+      - perkenalkan saya
+      - dengan _ ada yang bisa
+    max_gap: 1
+    within_seconds: 30
+    weight: 6
+
+  - id: identity-verification
+    title: Identity verified early in the call
+    description: Before discussing an account, the agent verifies the caller within 90 seconds.
+    category: compliance
+    type: required_phrase
+    speaker: agent
+    applies_to: [card_billing, card_block, mobile_banking, claim_status, collection]
+    phrases:
+      - verifikasi data
+      - verifikasi identitas
+      - tanggal lahir
+      - nama ibu kandung
+      - mencocokkan data
+    max_gap: 2
+    within_seconds: 90
+    weight: 8
+
+  - id: recording-disclosure
+    title: Recording disclosed before closing
+    description: The agent tells the customer the call is recorded, before the closing.
+    category: compliance
+    type: required_phrase
+    speaker: agent
+    critical: true
+    phrases:
+      - panggilan ini direkam
+      - percakapan ini direkam
+      - pembicaraan ini direkam
+      - telepon ini direkam
+      - direkam untuk
+    max_gap: 2
+    before: closing
+    weight: 12
+
+  - id: no-misleading-promise
+    title: No misleading promises
+    description: The agent never promises approval, disbursement, returns or zero risk. A negated phrase is a disclosure, not a promise.
+    category: compliance
+    type: forbidden_phrase
+    speaker: agent
+    critical: true
+    phrases:
+      - dijamin cair
+      - pasti cair
+      - pasti disetujui
+      - dijamin disetujui
+      - bunga nol persen
+      - tanpa risiko
+      - dijamin untung
+      - pasti untung
+    max_gap: 1
+    negation_window: 2
+    weight: 12
+
+  - id: no-otp-request
+    title: Never asks for an OTP or PIN
+    description: Banks tell customers never to share a one-time code or PIN, even with staff.
+    category: compliance
+    type: forbidden_phrase
+    speaker: agent
+    critical: true
+    phrases:
+      - sebutkan kode otp
+      - bacakan kode otp
+      - berikan kode otp
+      - minta kode otp
+      - kode otp yang masuk
+      - sebutkan pin
+      - berapa pin
+    max_gap: 1
+    weight: 12
+
+  - id: investment-risk-disclosure
+    title: Investment risk disclosed
+    description: On unit-linked insurance offers the agent states that investment returns are not guaranteed.
+    category: compliance
+    type: required_phrase
+    speaker: agent
+    critical: true
+    applies_to: [unit_link_offer]
+    phrases:
+      - hasil investasi tidak dijamin
+      - nilai investasi dapat naik atau turun
+      - risiko investasi
+    max_gap: 2
+    before: closing
+    weight: 10
+
+  - id: fair-collection
+    title: No threats or shaming in collection
+    description: A collection call never threatens the customer or involves their family, neighbours or employer.
+    category: compliance
+    type: forbidden_phrase
+    speaker: agent
+    critical: true
+    applies_to: [collection]
+    phrases:
+      - laporkan ke polisi
+      - kami datangi rumah
+      - kami sebarkan
+      - kasih tahu tetangga
+      - kasih tahu kantor
+      - masuk penjara
+    max_gap: 2
+    weight: 10
+
+  - id: empathy
+    title: Empathy when a concern is raised
+    description: Assessed by the judge, which must quote the agent's words with their timestamp.
+    category: service
+    type: llm_judgement
+    question: Does the agent acknowledge the customer's concern with empathy?
+    evidence_speaker: agent
+    weight: 8
+
+  - id: resolution
+    title: Resolution or next step confirmed
+    description: Assessed by the judge, which must quote the agent's words with their timestamp.
+    category: service
+    type: llm_judgement
+    question: Does the agent confirm a resolution or a concrete next step with a timeframe?
+    evidence_speaker: agent
+    weight: 8
+
+  - id: closing
+    title: Proper closing
+    description: The agent closes the call politely in its last 45 seconds.
+    category: service
+    type: required_phrase
+    speaker: agent
+    phrases:
+      - "@terima_kasih telah menghubungi"
+      - "@terima_kasih atas waktu*"
+      - "@terima_kasih atas kepercaya*"
+      - selamat beraktivitas
+    max_gap: 2
+    in_last_seconds: 45
+    weight: 6
+
+  - id: dead-air
+    title: No dead air over 8 seconds
+    description: Silence longer than 8 seconds counts unless the agent announced a hold just before it.
+    category: conversation
+    type: dead_air
+    max_seconds: 8
+    max_hold_seconds: 90
+    hold_phrases:
+      - mohon ditunggu
+      - mohon menunggu
+      - saya cek dulu
+      - saya cek terlebih dahulu
+      - izin saya cek
+    weight: 5
+
+  - id: talk-ratio
+    title: Balanced talk time
+    description: The agent's share of speech stays between 30 and 72 percent.
+    category: conversation
+    type: talk_ratio
+    min_share: 0.3
+    max_share: 0.72
+    weight: 4
+
+  - id: interruptions
+    title: Lets the customer finish
+    description: At most one agent interruption that overlaps the customer by 0.6 seconds or more. Backchannels do not count.
+    category: conversation
+    type: interruptions
+    max_count: 1
+    min_overlap_seconds: 0.6
+    backchannels: [iya, ya, oke, baik, hmm, betul, siap]
+    weight: 4
+
+  - id: customer-sentiment
+    title: Customer sentiment does not end worse
+    description: Lexicon-based trend of the customer's words; text misses tone of voice, so it weighs little.
+    category: conversation
+    type: sentiment
+    min_end: -0.2
+    max_drop: 0.4
+    weight: 5

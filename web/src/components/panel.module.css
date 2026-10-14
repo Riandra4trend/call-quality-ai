@@ -1,0 +1,117 @@
+.panel {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-1);
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-4) var(--space-5) 0;
+}
+
+.title {
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+	color: var(--color-ink);
+	line-height: var(--leading-tight);
+}
+
+.caption {
+	margin-top: 2px;
+	font-size: var(--text-sm);
+	color: var(--color-ink-3);
+}
+
+.actions {
+	display: flex;
+	gap: var(--space-2);
+	flex: none;
+}
+
+.body {
+	padding: var(--space-4) var(--space-5) var(--space-5);
+	min-width: 0;
+	flex: 1;
+}
+
+.flush {
+	padding: var(--space-3) 0 0;
+	min-width: 0;
+	flex: 1;
+}
+
+.pageHeader {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-3) var(--space-6);
+	margin-bottom: var(--space-5);
+}
+
+.pageTitle {
+	font-size: var(--text-2xl);
+	font-weight: var(--weight-bold);
+	letter-spacing: -0.01em;
+	line-height: var(--leading-tight);
+}
+
+.pageSubtitle {
+	margin-top: var(--space-1);
+	color: var(--color-ink-3);
+	font-size: var(--text-md);
+	max-width: 96ch;
+}
+
+.kpi {
+	padding: var(--space-4) var(--space-5);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.kpiLabel {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	color: var(--color-ink-2);
+}
+
+.kpiLabel svg {
+	color: var(--color-ink-3);
+}
+
+.kpiValue {
+	font-size: var(--text-2xl);
+	font-weight: var(--weight-semibold);
+	letter-spacing: -0.01em;
+	color: var(--color-ink);
+	line-height: 1.2;
+	margin-top: var(--space-1);
+}
+
+.kpiHint {
+	font-size: var(--text-sm);
+	color: var(--color-ink-3);
+}
+
+.flagIcon svg {
+	color: var(--color-flag);
+}
+
+.attentionIcon svg {
+	color: var(--color-attention);
+}
+
+.passIcon svg {
+	color: var(--color-pass);
+}

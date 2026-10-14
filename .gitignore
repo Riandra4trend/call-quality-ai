@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage, logs and packaging output
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+*.log
+*.egg-info/
+/build/
+/dist/
+
+# Node
+node_modules/
+web/dist/
+*.tsbuildinfo
+web/test-results/
+web/playwright-report/
+
+# Runtime data: databases and recordings (even redacted ones) never go into git
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.wav
+*.mp3
+
+# Downloaded models stay local; models/README.md says how to fetch them
+models/*
+!models/README.md
+
+# Secrets: every env file except the committed placeholder (Vite also reads .env.local and .env.[mode])
+.env
+.env.*
+!.env.example
+*.local.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

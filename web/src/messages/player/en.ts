@@ -1,0 +1,16 @@
+export const PLAYER_EN = {
+	PLAY: "Play",
+	PAUSE: "Pause",
+	BACK: "Back 5 seconds",
+	FORWARD: "Forward 5 seconds",
+	SPEED: "Playback speed",
+	SPEED_VALUE: "{speed}x",
+	POSITION: "{current} / {total}",
+	WAVEFORM: "Waveform of the redacted recording. Select a point to play from there.",
+	FLAGS_TRACK: "Flags",
+	REDACTED_TRACK: "Redacted",
+	REDACTED_NOTE: "Redacted spans play as a tone on both channels",
+	FLAG_MARK: "{item} at {time}",
+	LOADING: "Loading the recording",
+	FAILED: "The recording could not be loaded",
+} as const;

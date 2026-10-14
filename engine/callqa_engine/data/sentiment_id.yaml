@@ -1,0 +1,140 @@
+# Indonesian customer-service sentiment lexicon, written by hand for this prototype (no third-party list).
+# Weights run from -1 (strongly negative) to 1 (strongly positive). Entries are matched on canonical tokens,
+# longest first, so a multi-word entry such as "tidak jelas" wins over a negated "jelas".
+# Plain acknowledgements ("baik", "oke", "iya") are deliberately absent: on a call they mean "go on", not "good".
+
+positive:
+  terima kasih: 0.5
+  terima kasih banyak: 0.7
+  membantu: 0.6
+  terbantu: 0.7
+  sangat membantu: 0.8
+  puas: 0.8
+  memuaskan: 0.8
+  senang: 0.7
+  bagus: 0.6
+  mantap: 0.7
+  keren: 0.6
+  hebat: 0.6
+  luar biasa: 0.8
+  jelas: 0.4
+  lega: 0.7
+  tenang: 0.4
+  cepat: 0.4
+  ramah: 0.6
+  sopan: 0.5
+  sabar: 0.4
+  profesional: 0.6
+  solusi: 0.4
+  beres: 0.6
+  berhasil: 0.6
+  lancar: 0.5
+  mudah: 0.5
+  praktis: 0.4
+  alhamdulillah: 0.6
+  syukurlah: 0.6
+  paham: 0.3
+  mengerti: 0.3
+  setuju: 0.3
+  sesuai: 0.3
+  aman: 0.3
+  sip: 0.4
+  sudah masuk: 0.5
+  sudah aktif: 0.5
+  sudah beres: 0.6
+  sudah selesai: 0.5
+  sudah kembali: 0.5
+  sudah cair: 0.5
+  jadi jelas: 0.6
+
+negative:
+  kecewa: -0.8
+  mengecewakan: -0.9
+  marah: -0.8
+  kesal: -0.7
+  kesel: -0.7
+  jengkel: -0.7
+  sebal: -0.6
+  sebel: -0.6
+  lama: -0.4
+  lambat: -0.5
+  lelet: -0.6
+  ribet: -0.6
+  repot: -0.5
+  berbelit: -0.6
+  susah: -0.5
+  sulit: -0.5
+  parah: -0.7
+  keterlaluan: -0.9
+  bohong: -0.8
+  tipu: -0.9
+  ditipu: -0.9
+  penipuan: -0.9
+  rugi: -0.7
+  dirugikan: -0.8
+  mahal: -0.4
+  jelek: -0.6
+  buruk: -0.7
+  komplain: -0.5
+  keluhan: -0.4
+  keberatan: -0.5
+  bingung: -0.4
+  capek: -0.5
+  telat: -0.4
+  terlambat: -0.4
+  gagal: -0.6
+  error: -0.5
+  salah: -0.4
+  masalah: -0.4
+  bermasalah: -0.5
+  denda: -0.4
+  takut: -0.5
+  khawatir: -0.5
+  cemas: -0.5
+  pusing: -0.5
+  frustrasi: -0.8
+  stres: -0.6
+  menyesal: -0.6
+  percuma: -0.6
+  sia-sia: -0.6
+  dipersulit: -0.7
+  diabaikan: -0.7
+  dibiarkan: -0.5
+  diancam: -0.9
+  ancaman: -0.8
+  diteror: -0.9
+  dipermalukan: -0.9
+  kasar: -0.8
+  hilang: -0.5
+  dicuri: -0.8
+  dibobol: -0.9
+  berulang kali: -0.4
+  lagi-lagi: -0.4
+  tidak jelas: -0.6
+  kurang jelas: -0.5
+  tidak sopan: -0.8
+  tidak becus: -0.9
+  tidak ada kabar: -0.6
+  belum ada kabar: -0.5
+  belum masuk: -0.4
+  belum cair: -0.4
+  tidak bisa: -0.3
+  tagihan ganda: -0.6
+  tidak pernah: -0.3
+
+negators:
+  - tidak
+  - bukan
+  - belum
+  - kurang
+  - jangan
+
+intensifiers:
+  sangat: 1.5
+  sekali: 1.4
+  banget: 1.5
+  amat: 1.4
+  terlalu: 1.3
+  sungguh: 1.4
+  benar-benar: 1.4
+  paling: 1.3

@@ -1,0 +1,18 @@
+# Marker phrases for the deterministic stand-in judge (engine/callqa_engine/judge/fake.py), used by the demo and
+# the tests when LLM_JUDGE=fake. A real deployment points LLM_JUDGE at an OpenAI-compatible endpoint instead;
+# either way the engine checks every quote before a verdict counts.
+
+empathy:
+  - mohon maaf atas
+  - saya mengerti
+  - saya paham
+  - kami memahami
+  - turut prihatin
+
+resolution:
+  - akan kami proses
+  - hari kerja
+  - sudah kami
+  - akan kami kirim
+  - nomor tiket
+  - estimasi

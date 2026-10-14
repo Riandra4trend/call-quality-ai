@@ -1,0 +1,85 @@
+[project]
+name = "call-quality-ai"
+version = "0.1.0"
+description = "Workspace root. The product version lives in the root package.json"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "callqa-shared",
+    "callqa-ingest",
+    "callqa-engine",
+    "callqa-synth",
+    "callqa-api",
+]
+
+[project.optional-dependencies]
+asr = ["callqa-engine[asr]"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "ruff>=0.14",
+    "mypy>=1.18",
+    "types-PyYAML>=6.0",
+    "httpx2>=2.13",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["shared", "ingest", "engine", "synth", "api"]
+
+[tool.uv.sources]
+callqa-shared = { workspace = true }
+callqa-ingest = { workspace = true }
+callqa-engine = { workspace = true }
+callqa-synth = { workspace = true }
+callqa-api = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["shared/tests", "ingest/tests", "engine/tests", "synth/tests", "api/tests"]
+pythonpath = ["ingest/tests", "engine/tests", "synth/tests", "api/tests"]
+addopts = "-q --strict-markers --import-mode=importlib"
+markers = [
+    "asr_model: needs faster-whisper and a downloaded model in models/ (skipped when either is missing)",
+]
+filterwarnings = [
+    "error::DeprecationWarning:callqa_shared.*",
+    "error::DeprecationWarning:callqa_ingest.*",
+    "error::DeprecationWarning:callqa_engine.*",
+    "error::DeprecationWarning:callqa_api.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["web", "models", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "C4", "RUF", "ANN", "T20", "PTH", "PL", "BLE"]
+ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0911", "PLC0415", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["ANN", "PLR0915", "N802"]
+"scripts/**" = ["T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["callqa_shared", "callqa_ingest", "callqa_engine", "callqa_synth", "callqa_api"]
+
+[tool.mypy]
+python_version = "3.12"
+files = [
+    "shared/callqa_shared",
+    "ingest/callqa_ingest",
+    "engine/callqa_engine",
+    "synth/callqa_synth",
+    "api/callqa_api",
+    "scripts",
+]
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["soundfile", "soundfile.*", "faster_whisper", "faster_whisper.*", "huggingface_hub", "huggingface_hub.*"]
+ignore_missing_imports = true

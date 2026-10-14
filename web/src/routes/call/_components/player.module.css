@@ -1,0 +1,191 @@
+.player {
+	padding: var(--space-4) var(--space-5);
+}
+
+.wave {
+	display: grid;
+	grid-template-columns: 6.5rem minmax(0, 1fr);
+	row-gap: 2px;
+}
+
+.laneLabel {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--text-xs);
+	font-weight: var(--weight-semibold);
+	color: var(--color-ink-2);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+.swatch {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	flex: none;
+}
+
+.agent {
+	background: var(--color-agent);
+}
+
+.customer {
+	background: var(--color-customer);
+}
+
+.unknown {
+	background: var(--color-data);
+}
+
+.trackLabel {
+	font-size: var(--text-xs);
+	color: var(--color-ink-3);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.flagTrack {
+	position: relative;
+	height: 22px;
+}
+
+.flagMark {
+	position: absolute;
+	top: 1px;
+	transform: translateX(-50%);
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border-radius: 4px;
+	border: 1px solid var(--color-flag);
+	background: var(--color-surface);
+	color: var(--color-flag);
+	cursor: pointer;
+}
+
+.flagMark:hover {
+	background: var(--color-flag-soft);
+}
+
+.lanes {
+	position: relative;
+	cursor: pointer;
+	border-radius: var(--radius-md);
+	background: var(--color-bg);
+	border: 1px solid var(--color-border);
+	overflow: hidden;
+}
+
+.lanes svg {
+	display: block;
+	width: 100%;
+}
+
+.agentWave {
+	fill: var(--color-agent);
+	opacity: 0.85;
+}
+
+.customerWave {
+	fill: var(--color-customer);
+	opacity: 0.85;
+}
+
+.unknownWave {
+	fill: var(--color-data);
+	opacity: 0.85;
+}
+
+.played {
+	fill: var(--color-ink);
+	opacity: 0.06;
+}
+
+.hatchBack {
+	fill: var(--color-redacted);
+	opacity: 0.08;
+}
+
+.hatchLine {
+	stroke: var(--color-redacted);
+	stroke-width: 2;
+	opacity: 0.4;
+}
+
+.laneLabels {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+}
+
+.playhead {
+	stroke: var(--color-ink);
+	stroke-width: 2;
+}
+
+.redactTrack {
+	position: relative;
+	height: 10px;
+	margin-top: 2px;
+}
+
+.redactSpan {
+	position: absolute;
+	top: 2px;
+	height: 6px;
+	border-radius: 2px;
+	background: var(--color-redacted);
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-3);
+	margin-top: var(--space-3);
+}
+
+.time {
+	font-variant-numeric: tabular-nums;
+	color: var(--color-ink-2);
+	font-weight: var(--weight-medium);
+	min-width: 6.5rem;
+}
+
+.note {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--text-xs);
+	color: var(--color-ink-3);
+}
+
+.failed {
+	color: var(--color-flag);
+	font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+	.player {
+		padding: var(--space-3);
+	}
+
+	.wave {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.laneLabel,
+	.trackLabel {
+		display: none;
+	}
+
+	.note {
+		margin-left: 0;
+		width: 100%;
+	}
+}

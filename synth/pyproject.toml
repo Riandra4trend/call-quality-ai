@@ -1,0 +1,23 @@
+[project]
+name = "callqa-synth"
+version = "0.1.0"
+description = "Synthetic data of Call Quality AI: fictional Indonesian call scripts, timings, speech-like audio and reference QA labels"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "callqa-shared",
+    "callqa-ingest",
+    "callqa-engine",
+    "numpy>=2.2",
+]
+
+[tool.uv.sources]
+callqa-shared = { workspace = true }
+callqa-ingest = { workspace = true }
+callqa-engine = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["callqa_synth"]
